@@ -1,0 +1,99 @@
+# Waypoint Configuration for Exploration Strategy
+# COMP4034 Coursework - Treasure Hunt
+#
+# This file defines the waypoints for autonomous exploration.
+# Each waypoint specifies a position (x, y) and orientation (yaw) in the map frame.
+#
+# Format:
+#   x: X coordinate in meters (map frame)
+#   y: Y coordinate in meters (map frame)
+#   yaw: Orientation in radians (0 = facing +X axis, π/2 = facing +Y axis)
+#
+# The robot will visit these waypoints sequentially in a loop during exploration.
+# Waypoints should provide good coverage of the environment where objects may be located.
+
+waypoints:
+  # Starting position / home base
+  - x: 0.0
+    y: 0.0
+    yaw: 0.0
+  
+  # Exploration waypoints (EXAMPLE - adjust based on actual map)
+  # These should be customized to match your specific map layout
+  
+  # Corridor/hallway coverage
+  - x: 2.0
+    y: 0.0
+    yaw: 0.0
+  
+  - x: 4.0
+    y: 0.0
+    yaw: 1.57  # Turn left (90 degrees)
+  
+  - x: 4.0
+    y: 2.0
+    yaw: 3.14  # Turn around (180 degrees)
+  
+  - x: 2.0
+    y: 2.0
+    yaw: 3.14
+  
+  - x: 0.0
+    y: 2.0
+    yaw: -1.57  # Turn right
+  
+  # Room corners coverage
+  - x: 1.0
+    y: 1.0
+    yaw: 0.0
+  
+  - x: 3.0
+    y: 1.0
+    yaw: 1.57
+  
+  - x: 3.0
+    y: 3.0
+    yaw: 3.14
+  
+  - x: 1.0
+    y: 3.0
+    yaw: -1.57
+  
+  # Additional coverage points
+  - x: 2.0
+    y: 1.5
+    yaw: 0.0
+  
+  - x: 1.5
+    y: 2.5
+    yaw: 0.78  # 45 degrees
+
+# Configuration Notes:
+# 
+# 1. Coordinate System:
+#    - Origin (0, 0) is typically the robot's starting position or map origin
+#    - X-axis points forward (robot's initial direction)
+#    - Y-axis points left
+#    - Yaw: 0 = east, π/2 = north, π = west, -π/2 = south
+#
+# 2. Coverage Strategy:
+#    - Place waypoints to maximize visibility of potential object locations
+#    - Ensure waypoints are reachable (not inside obstacles)
+#    - Consider camera field of view when spacing waypoints
+#    - Balance coverage vs. mission time (5 minutes)
+#
+# 3. Customization for Your Map:
+#    - Open your map in RViz
+#    - Use the "Publish Point" tool to identify good waypoint locations
+#    - Note the coordinates from RViz and add them here
+#    - Test navigation to each waypoint to ensure reachability
+#
+# 4. Number of Waypoints:
+#    - Aim for 8-15 waypoints for a typical room/corridor environment
+#    - Too few: poor coverage, may miss objects
+#    - Too many: won't complete loop within time limit
+#
+# 5. Loop Behavior:
+#    - The robot will cycle through waypoints continuously
+#    - After the last waypoint, it returns to the first
+#    - This continues until mission timeout (290 seconds)
